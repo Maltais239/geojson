@@ -1,0 +1,382 @@
+{
+  "type": "FeatureCollection",
+  "name": "Alberta Grade 5-6 \u2014 Ancient Civilizations \u2014 500 BCE",
+  "metadata": {
+    "period": "500 BCE",
+    "description": "Classical civilizations flourish",
+    "curriculum": "Alberta Grade 5-6 Social Studies"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Persian Empire",
+        "ID": "persia",
+        "COLOR": "#8b5cf6",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Middle East / Central Asia",
+        "PERIOD": "500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26,
+              25
+            ],
+            [
+              48,
+              25
+            ],
+            [
+              65,
+              25
+            ],
+            [
+              75,
+              30
+            ],
+            [
+              75,
+              40
+            ],
+            [
+              60,
+              42
+            ],
+            [
+              50,
+              42
+            ],
+            [
+              38,
+              38
+            ],
+            [
+              30,
+              35
+            ],
+            [
+              26,
+              30
+            ],
+            [
+              26,
+              25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Kingdom of Kush",
+        "ID": "kush",
+        "COLOR": "#92400e",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / Northeast Africa",
+        "PERIOD": "500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30,
+              10
+            ],
+            [
+              38,
+              10
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              30,
+              22
+            ],
+            [
+              30,
+              10
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient Greece",
+        "ID": "greece",
+        "COLOR": "#3b82f6",
+        "GRADES": [
+          "5",
+          "6"
+        ],
+        "REGION": "Europe / Mediterranean",
+        "PERIOD": "500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                20,
+                36
+              ],
+              [
+                27,
+                36
+              ],
+              [
+                28,
+                40
+              ],
+              [
+                25,
+                42
+              ],
+              [
+                21,
+                42
+              ],
+              [
+                20,
+                38
+              ],
+              [
+                20,
+                36
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                26,
+                37
+              ],
+              [
+                30,
+                37
+              ],
+              [
+                30,
+                41
+              ],
+              [
+                26,
+                41
+              ],
+              [
+                26,
+                37
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient China (Zhou Dynasty)",
+        "ID": "china",
+        "COLOR": "#ef4444",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / East Asia",
+        "PERIOD": "500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104,
+              24
+            ],
+            [
+              122,
+              24
+            ],
+            [
+              125,
+              32
+            ],
+            [
+              122,
+              42
+            ],
+            [
+              112,
+              48
+            ],
+            [
+              104,
+              42
+            ],
+            [
+              98,
+              36
+            ],
+            [
+              100,
+              28
+            ],
+            [
+              104,
+              24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient India (Vedic Period)",
+        "ID": "india",
+        "COLOR": "#10b981",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / South Asia",
+        "PERIOD": "500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              68,
+              22
+            ],
+            [
+              80,
+              22
+            ],
+            [
+              82,
+              28
+            ],
+            [
+              75,
+              35
+            ],
+            [
+              68,
+              32
+            ],
+            [
+              65,
+              28
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Carthaginian Empire",
+        "ID": "carthage",
+        "COLOR": "#065f46",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "North Africa / Mediterranean",
+        "PERIOD": "500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                7,
+                30
+              ],
+              [
+                15,
+                30
+              ],
+              [
+                14,
+                36
+              ],
+              [
+                10,
+                37
+              ],
+              [
+                7,
+                37
+              ],
+              [
+                5,
+                34
+              ],
+              [
+                7,
+                30
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -5,
+                36
+              ],
+              [
+                0,
+                36
+              ],
+              [
+                0,
+                40
+              ],
+              [
+                -4,
+                40
+              ],
+              [
+                -6,
+                38
+              ],
+              [
+                -5,
+                36
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,341 @@
+{
+  "type": "FeatureCollection",
+  "name": "Alberta Grade 5-6 \u2014 Ancient Civilizations \u2014 700 CE",
+  "metadata": {
+    "period": "700 CE",
+    "description": "The Arab Caliphate spreads",
+    "curriculum": "Alberta Grade 5-6 Social Studies"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Arab Caliphate (Umayyad)",
+        "ID": "arab",
+        "COLOR": "#0d9488",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Middle East / North Africa",
+        "PERIOD": "700 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -6,
+              35
+            ],
+            [
+              35,
+              30
+            ],
+            [
+              50,
+              22
+            ],
+            [
+              55,
+              22
+            ],
+            [
+              75,
+              28
+            ],
+            [
+              75,
+              40
+            ],
+            [
+              60,
+              42
+            ],
+            [
+              48,
+              42
+            ],
+            [
+              38,
+              38
+            ],
+            [
+              28,
+              37
+            ],
+            [
+              12,
+              33
+            ],
+            [
+              -2,
+              34
+            ],
+            [
+              -6,
+              37
+            ],
+            [
+              -6,
+              35
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Byzantine Empire",
+        "ID": "byzantine",
+        "COLOR": "#7c3aed",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Europe / Middle East",
+        "PERIOD": "700 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              26,
+              38
+            ],
+            [
+              34,
+              36
+            ],
+            [
+              38,
+              38
+            ],
+            [
+              36,
+              42
+            ],
+            [
+              28,
+              42
+            ],
+            [
+              24,
+              41
+            ],
+            [
+              26,
+              38
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Axum / Ethiopia",
+        "ID": "axum",
+        "COLOR": "#b45309",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / East Africa",
+        "PERIOD": "700 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              36,
+              8
+            ],
+            [
+              44,
+              8
+            ],
+            [
+              45,
+              15
+            ],
+            [
+              42,
+              18
+            ],
+            [
+              37,
+              18
+            ],
+            [
+              35,
+              13
+            ],
+            [
+              36,
+              8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient China (Tang Dynasty)",
+        "ID": "china",
+        "COLOR": "#ef4444",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / East Asia",
+        "PERIOD": "700 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              76,
+              28
+            ],
+            [
+              122,
+              22
+            ],
+            [
+              126,
+              32
+            ],
+            [
+              118,
+              43
+            ],
+            [
+              105,
+              48
+            ],
+            [
+              96,
+              42
+            ],
+            [
+              76,
+              38
+            ],
+            [
+              76,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient India (various kingdoms)",
+        "ID": "india",
+        "COLOR": "#10b981",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / South Asia",
+        "PERIOD": "700 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              66,
+              8
+            ],
+            [
+              88,
+              8
+            ],
+            [
+              90,
+              22
+            ],
+            [
+              85,
+              28
+            ],
+            [
+              80,
+              32
+            ],
+            [
+              72,
+              35
+            ],
+            [
+              65,
+              28
+            ],
+            [
+              62,
+              20
+            ],
+            [
+              66,
+              8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ghana Empire",
+        "ID": "ghana",
+        "COLOR": "#d97706",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / West Africa",
+        "PERIOD": "700 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -15,
+              10
+            ],
+            [
+              -3,
+              10
+            ],
+            [
+              0,
+              17
+            ],
+            [
+              -5,
+              20
+            ],
+            [
+              -15,
+              18
+            ],
+            [
+              -15,
+              10
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

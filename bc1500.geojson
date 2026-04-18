@@ -1,0 +1,248 @@
+{
+  "type": "FeatureCollection",
+  "name": "Alberta Grade 5-6 \u2014 Ancient Civilizations \u2014 1500 BCE",
+  "metadata": {
+    "period": "1500 BCE",
+    "description": "Bronze Age empires",
+    "curriculum": "Alberta Grade 5-6 Social Studies"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient Egypt",
+        "ID": "egypt",
+        "COLOR": "#f59e0b",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / North Africa",
+        "PERIOD": "1500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              25,
+              22
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              35,
+              29.5
+            ],
+            [
+              32.5,
+              31.5
+            ],
+            [
+              29,
+              31.5
+            ],
+            [
+              25,
+              31
+            ],
+            [
+              25,
+              22
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Mesopotamia",
+        "ID": "mesopotamia",
+        "COLOR": "#f97316",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Middle East",
+        "PERIOD": "1500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38,
+              29
+            ],
+            [
+              50,
+              29
+            ],
+            [
+              50,
+              37
+            ],
+            [
+              44,
+              38
+            ],
+            [
+              38,
+              36
+            ],
+            [
+              38,
+              29
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Kingdom of Kush",
+        "ID": "kush",
+        "COLOR": "#92400e",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / Northeast Africa",
+        "PERIOD": "1500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30,
+              10
+            ],
+            [
+              38,
+              10
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              30,
+              22
+            ],
+            [
+              30,
+              10
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient China (Shang Dynasty)",
+        "ID": "china",
+        "COLOR": "#ef4444",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / East Asia",
+        "PERIOD": "1500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              108,
+              30
+            ],
+            [
+              122,
+              30
+            ],
+            [
+              122,
+              40
+            ],
+            [
+              115,
+              42
+            ],
+            [
+              108,
+              40
+            ],
+            [
+              105,
+              35
+            ],
+            [
+              108,
+              30
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient India (Vedic Period)",
+        "ID": "india",
+        "COLOR": "#10b981",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / South Asia",
+        "PERIOD": "1500 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              68,
+              22
+            ],
+            [
+              80,
+              22
+            ],
+            [
+              82,
+              28
+            ],
+            [
+              75,
+              35
+            ],
+            [
+              68,
+              32
+            ],
+            [
+              65,
+              28
+            ],
+            [
+              68,
+              22
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

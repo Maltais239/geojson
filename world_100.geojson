@@ -1,0 +1,354 @@
+{
+  "type": "FeatureCollection",
+  "name": "Alberta Grade 5-6 \u2014 Ancient Civilizations \u2014 100 CE",
+  "metadata": {
+    "period": "100 CE",
+    "description": "Roman Empire at its peak",
+    "curriculum": "Alberta Grade 5-6 Social Studies"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Roman Empire",
+        "ID": "rome",
+        "COLOR": "#dc2626",
+        "GRADES": [
+          "5",
+          "6"
+        ],
+        "REGION": "Europe / Mediterranean / North Africa",
+        "PERIOD": "100 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              -4,
+              50
+            ],
+            [
+              4,
+              52
+            ],
+            [
+              20,
+              50
+            ],
+            [
+              30,
+              46
+            ],
+            [
+              36,
+              37
+            ],
+            [
+              38,
+              30
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              25,
+              28
+            ],
+            [
+              12,
+              33
+            ],
+            [
+              -2,
+              34
+            ],
+            [
+              -6,
+              36
+            ],
+            [
+              -8,
+              44
+            ],
+            [
+              -5,
+              48
+            ],
+            [
+              -4,
+              50
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Parthian Empire",
+        "ID": "persia",
+        "COLOR": "#7c3aed",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Middle East / Central Asia",
+        "PERIOD": "100 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              38,
+              28
+            ],
+            [
+              65,
+              28
+            ],
+            [
+              70,
+              32
+            ],
+            [
+              65,
+              40
+            ],
+            [
+              52,
+              40
+            ],
+            [
+              44,
+              37
+            ],
+            [
+              38,
+              34
+            ],
+            [
+              38,
+              28
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Kingdom of Kush",
+        "ID": "kush",
+        "COLOR": "#92400e",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / Northeast Africa",
+        "PERIOD": "100 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30,
+              10
+            ],
+            [
+              38,
+              10
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              30,
+              22
+            ],
+            [
+              30,
+              10
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Axum / Ethiopia",
+        "ID": "axum",
+        "COLOR": "#b45309",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / East Africa",
+        "PERIOD": "100 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              36,
+              8
+            ],
+            [
+              44,
+              8
+            ],
+            [
+              45,
+              15
+            ],
+            [
+              42,
+              18
+            ],
+            [
+              37,
+              18
+            ],
+            [
+              35,
+              13
+            ],
+            [
+              36,
+              8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient China (Han Dynasty)",
+        "ID": "china",
+        "COLOR": "#ef4444",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / East Asia",
+        "PERIOD": "100 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100,
+              20
+            ],
+            [
+              122,
+              20
+            ],
+            [
+              125,
+              32
+            ],
+            [
+              118,
+              42
+            ],
+            [
+              108,
+              48
+            ],
+            [
+              98,
+              42
+            ],
+            [
+              90,
+              38
+            ],
+            [
+              88,
+              32
+            ],
+            [
+              96,
+              26
+            ],
+            [
+              100,
+              20
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient India (Maurya Empire)",
+        "ID": "india",
+        "COLOR": "#10b981",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / South Asia",
+        "PERIOD": "100 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              65,
+              8
+            ],
+            [
+              88,
+              8
+            ],
+            [
+              90,
+              22
+            ],
+            [
+              87,
+              28
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              72,
+              36
+            ],
+            [
+              65,
+              28
+            ],
+            [
+              62,
+              22
+            ],
+            [
+              65,
+              8
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

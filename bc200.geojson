@@ -1,0 +1,460 @@
+{
+  "type": "FeatureCollection",
+  "name": "Alberta Grade 5-6 \u2014 Ancient Civilizations \u2014 200 BCE",
+  "metadata": {
+    "period": "200 BCE",
+    "description": "Rome & Han China rise",
+    "curriculum": "Alberta Grade 5-6 Social Studies"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Roman Republic",
+        "ID": "rome",
+        "COLOR": "#dc2626",
+        "GRADES": [
+          "5",
+          "6"
+        ],
+        "REGION": "Europe / Mediterranean",
+        "PERIOD": "200 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              6,
+              37
+            ],
+            [
+              18,
+              38
+            ],
+            [
+              22,
+              41
+            ],
+            [
+              18,
+              46
+            ],
+            [
+              12,
+              47
+            ],
+            [
+              8,
+              47
+            ],
+            [
+              5,
+              45
+            ],
+            [
+              3,
+              43
+            ],
+            [
+              0,
+              40
+            ],
+            [
+              -4,
+              36
+            ],
+            [
+              -2,
+              34
+            ],
+            [
+              5,
+              34
+            ],
+            [
+              6,
+              37
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Seleucid Empire",
+        "ID": "persia",
+        "COLOR": "#7c3aed",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Middle East / Central Asia",
+        "PERIOD": "200 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30,
+              25
+            ],
+            [
+              65,
+              25
+            ],
+            [
+              75,
+              32
+            ],
+            [
+              70,
+              40
+            ],
+            [
+              55,
+              40
+            ],
+            [
+              42,
+              38
+            ],
+            [
+              33,
+              35
+            ],
+            [
+              30,
+              30
+            ],
+            [
+              30,
+              25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Kingdom of Kush",
+        "ID": "kush",
+        "COLOR": "#92400e",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / Northeast Africa",
+        "PERIOD": "200 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30,
+              10
+            ],
+            [
+              38,
+              10
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              30,
+              22
+            ],
+            [
+              30,
+              10
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient Greece",
+        "ID": "greece",
+        "COLOR": "#3b82f6",
+        "GRADES": [
+          "5",
+          "6"
+        ],
+        "REGION": "Europe / Mediterranean",
+        "PERIOD": "200 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                20,
+                36
+              ],
+              [
+                27,
+                36
+              ],
+              [
+                28,
+                40
+              ],
+              [
+                25,
+                42
+              ],
+              [
+                21,
+                42
+              ],
+              [
+                20,
+                38
+              ],
+              [
+                20,
+                36
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                26,
+                37
+              ],
+              [
+                30,
+                37
+              ],
+              [
+                30,
+                41
+              ],
+              [
+                26,
+                41
+              ],
+              [
+                26,
+                37
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient China (Han Dynasty)",
+        "ID": "china",
+        "COLOR": "#ef4444",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / East Asia",
+        "PERIOD": "200 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              100,
+              20
+            ],
+            [
+              122,
+              20
+            ],
+            [
+              125,
+              32
+            ],
+            [
+              118,
+              42
+            ],
+            [
+              108,
+              48
+            ],
+            [
+              98,
+              42
+            ],
+            [
+              90,
+              38
+            ],
+            [
+              88,
+              32
+            ],
+            [
+              96,
+              26
+            ],
+            [
+              100,
+              20
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient India (Maurya Empire)",
+        "ID": "india",
+        "COLOR": "#10b981",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / South Asia",
+        "PERIOD": "200 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              65,
+              8
+            ],
+            [
+              88,
+              8
+            ],
+            [
+              90,
+              22
+            ],
+            [
+              87,
+              28
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              72,
+              36
+            ],
+            [
+              65,
+              28
+            ],
+            [
+              62,
+              22
+            ],
+            [
+              65,
+              8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Carthaginian Empire",
+        "ID": "carthage",
+        "COLOR": "#065f46",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "North Africa / Mediterranean",
+        "PERIOD": "200 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                7,
+                30
+              ],
+              [
+                15,
+                30
+              ],
+              [
+                14,
+                36
+              ],
+              [
+                10,
+                37
+              ],
+              [
+                7,
+                37
+              ],
+              [
+                5,
+                34
+              ],
+              [
+                7,
+                30
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -5,
+                36
+              ],
+              [
+                0,
+                36
+              ],
+              [
+                0,
+                40
+              ],
+              [
+                -4,
+                40
+              ],
+              [
+                -6,
+                38
+              ],
+              [
+                -5,
+                36
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

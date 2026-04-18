@@ -1,0 +1,318 @@
+{
+  "type": "FeatureCollection",
+  "name": "Alberta Grade 5-6 \u2014 Ancient Civilizations \u2014 323 BCE",
+  "metadata": {
+    "period": "323 BCE",
+    "description": "Alexander's world",
+    "curriculum": "Alberta Grade 5-6 Social Studies"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Macedonian Empire",
+        "ID": "greece",
+        "COLOR": "#1d4ed8",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Europe / Asia / Africa",
+        "PERIOD": "323 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              20,
+              25
+            ],
+            [
+              48,
+              25
+            ],
+            [
+              70,
+              28
+            ],
+            [
+              80,
+              30
+            ],
+            [
+              72,
+              40
+            ],
+            [
+              55,
+              42
+            ],
+            [
+              35,
+              38
+            ],
+            [
+              26,
+              38
+            ],
+            [
+              20,
+              36
+            ],
+            [
+              14,
+              36
+            ],
+            [
+              18,
+              25
+            ],
+            [
+              20,
+              25
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Kingdom of Kush",
+        "ID": "kush",
+        "COLOR": "#92400e",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / Northeast Africa",
+        "PERIOD": "323 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30,
+              10
+            ],
+            [
+              38,
+              10
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              30,
+              22
+            ],
+            [
+              30,
+              10
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient China (Zhou Dynasty)",
+        "ID": "china",
+        "COLOR": "#ef4444",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / East Asia",
+        "PERIOD": "323 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104,
+              24
+            ],
+            [
+              122,
+              24
+            ],
+            [
+              125,
+              32
+            ],
+            [
+              122,
+              42
+            ],
+            [
+              112,
+              48
+            ],
+            [
+              104,
+              42
+            ],
+            [
+              98,
+              36
+            ],
+            [
+              100,
+              28
+            ],
+            [
+              104,
+              24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient India (Maurya Empire)",
+        "ID": "india",
+        "COLOR": "#10b981",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / South Asia",
+        "PERIOD": "323 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              65,
+              8
+            ],
+            [
+              88,
+              8
+            ],
+            [
+              90,
+              22
+            ],
+            [
+              87,
+              28
+            ],
+            [
+              80,
+              34
+            ],
+            [
+              72,
+              36
+            ],
+            [
+              65,
+              28
+            ],
+            [
+              62,
+              22
+            ],
+            [
+              65,
+              8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Carthaginian Empire",
+        "ID": "carthage",
+        "COLOR": "#065f46",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "North Africa / Mediterranean",
+        "PERIOD": "323 BCE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                7,
+                30
+              ],
+              [
+                15,
+                30
+              ],
+              [
+                14,
+                36
+              ],
+              [
+                10,
+                37
+              ],
+              [
+                7,
+                37
+              ],
+              [
+                5,
+                34
+              ],
+              [
+                7,
+                30
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -5,
+                36
+              ],
+              [
+                0,
+                36
+              ],
+              [
+                0,
+                40
+              ],
+              [
+                -4,
+                40
+              ],
+              [
+                -6,
+                38
+              ],
+              [
+                -5,
+                36
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

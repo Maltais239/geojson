@@ -1,0 +1,272 @@
+{
+  "type": "FeatureCollection",
+  "name": "Alberta Grade 5-6 \u2014 Ancient Civilizations \u2014 400 CE",
+  "metadata": {
+    "period": "400 CE",
+    "description": "Empires in transition",
+    "curriculum": "Alberta Grade 5-6 Social Studies"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Byzantine Empire",
+        "ID": "byzantine",
+        "COLOR": "#7c3aed",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Europe / Middle East",
+        "PERIOD": "400 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              22,
+              36
+            ],
+            [
+              30,
+              36
+            ],
+            [
+              38,
+              37
+            ],
+            [
+              42,
+              40
+            ],
+            [
+              36,
+              42
+            ],
+            [
+              28,
+              42
+            ],
+            [
+              22,
+              42
+            ],
+            [
+              20,
+              38
+            ],
+            [
+              22,
+              36
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Kingdom of Kush",
+        "ID": "kush",
+        "COLOR": "#92400e",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / Northeast Africa",
+        "PERIOD": "400 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              30,
+              10
+            ],
+            [
+              38,
+              10
+            ],
+            [
+              38,
+              22
+            ],
+            [
+              34,
+              22
+            ],
+            [
+              30,
+              22
+            ],
+            [
+              30,
+              10
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Axum / Ethiopia",
+        "ID": "axum",
+        "COLOR": "#b45309",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Africa / East Africa",
+        "PERIOD": "400 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              36,
+              8
+            ],
+            [
+              44,
+              8
+            ],
+            [
+              45,
+              15
+            ],
+            [
+              42,
+              18
+            ],
+            [
+              37,
+              18
+            ],
+            [
+              35,
+              13
+            ],
+            [
+              36,
+              8
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient China (Zhou Dynasty)",
+        "ID": "china",
+        "COLOR": "#ef4444",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / East Asia",
+        "PERIOD": "400 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              104,
+              24
+            ],
+            [
+              122,
+              24
+            ],
+            [
+              125,
+              32
+            ],
+            [
+              122,
+              42
+            ],
+            [
+              112,
+              48
+            ],
+            [
+              104,
+              42
+            ],
+            [
+              98,
+              36
+            ],
+            [
+              100,
+              28
+            ],
+            [
+              104,
+              24
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "NAME": "Ancient India (Gupta Empire)",
+        "ID": "india",
+        "COLOR": "#10b981",
+        "GRADES": [
+          "5"
+        ],
+        "REGION": "Asia / South Asia",
+        "PERIOD": "400 CE",
+        "CURRICULUM": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [
+              68,
+              20
+            ],
+            [
+              84,
+              20
+            ],
+            [
+              86,
+              26
+            ],
+            [
+              82,
+              32
+            ],
+            [
+              74,
+              34
+            ],
+            [
+              68,
+              30
+            ],
+            [
+              66,
+              24
+            ],
+            [
+              68,
+              20
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

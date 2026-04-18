@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ancient Civilizations — Interactive Map | Grades 5 & 6</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand:     #fdf6e3;
+      --sand-mid: #f5e6c0;
+      --sand-dark:#e8d099;
+      --amber:    #d4820a;
+      --amber-lt: #f59e0b;
+      --amber-xlt:#fde68a;
+      --brown:    #78350f;
+      --text:     #2d1b00;
+      --text-mid: #6b4c1e;
+      --text-light:#a07840;
+      --white:    #ffffff;
+      --shadow:   rgba(120,53,15,0.15);
+      --radius:   10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin:0; padding:0; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--sand);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── HEADER ── */
+    #header {
+      background: linear-gradient(135deg, #7c2d12 0%, #b45309 50%, #d97706 100%);
+      padding: 0.55rem 1.2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem; flex-shrink: 0;
+      box-shadow: 0 3px 12px rgba(120,53,15,0.35);
+      position: relative; overflow: hidden;
+    }
+    #header::before {
+      content: ''; position: absolute; inset: 0;
+      background: repeating-linear-gradient(45deg,transparent,transparent 10px,rgba(255,255,255,0.03) 10px,rgba(255,255,255,0.03) 20px);
+      pointer-events: none;
+    }
+    #header-left { display: flex; align-items: center; gap: 0.7rem; }
+    .header-icon { font-size: 1.6rem; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4)); }
+    #header-left h1 {
+      font-family: 'Cinzel', serif; font-size: 1.05rem; color: #fef3c7;
+      letter-spacing: 0.06em; line-height: 1.2; text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    #header-left p { font-size: 0.62rem; color: rgba(255,237,180,0.75); margin-top: 0.1rem; font-weight: 600; }
+    .grade-badges { display: flex; gap: 0.35rem; }
+    .grade-badge {
+      background: rgba(255,255,255,0.18); border: 1px solid rgba(255,255,255,0.3);
+      color: #fef3c7; font-size: 0.6rem; font-weight: 800;
+      padding: 0.15rem 0.5rem; border-radius: 20px; letter-spacing: 0.05em;
+    }
+
+    /* ── TIMELINE ── */
+    #timeline-bar {
+      background: var(--sand-mid); border-bottom: 2px solid var(--sand-dark);
+      padding: 0.45rem 1rem; display: flex; align-items: center;
+      gap: 0.35rem; overflow-x: auto; flex-shrink: 0;
+      scrollbar-width: thin; scrollbar-color: var(--sand-dark) transparent;
+    }
+    #timeline-bar::-webkit-scrollbar { height: 3px; }
+    #timeline-bar::-webkit-scrollbar-thumb { background: var(--sand-dark); border-radius: 2px; }
+    .tl-label {
+      font-size: 0.58rem; color: var(--text-light); font-weight: 800;
+      white-space: nowrap; margin-right: 0.2rem; text-transform: uppercase; letter-spacing: 0.08em;
+    }
+    .tl-btn {
+      background: var(--white); border: 2px solid var(--sand-dark);
+      color: var(--text-mid); padding: 0.28rem 0.7rem; border-radius: 20px;
+      cursor: pointer; white-space: nowrap; font-size: 0.67rem;
+      font-family: 'Nunito', sans-serif; font-weight: 700; transition: all 0.18s ease;
+      box-shadow: 0 1px 3px var(--shadow);
+    }
+    .tl-btn:hover {
+      background: var(--amber-xlt); border-color: var(--amber-lt);
+      color: var(--brown); transform: translateY(-1px); box-shadow: 0 3px 8px var(--shadow);
+    }
+    .tl-btn.active {
+      background: linear-gradient(135deg, var(--amber) 0%, #b45309 100%);
+      border-color: var(--amber); color: var(--white);
+      box-shadow: 0 3px 10px rgba(212,130,10,0.4); transform: translateY(-1px);
+    }
+    .tl-divider { width: 1px; height: 18px; background: var(--sand-dark); flex-shrink: 0; }
+
+    /* ── MAIN ── */
+    #main { display: flex; flex: 1; min-height: 0; position: relative; }
+
+    /* ── MAP ── */
+    #map { flex: 1; min-width: 0; background: #cfe0f0; }
+
+    /* ── LOADING ── */
+    #loading {
+      position: absolute; inset: 0;
+      background: rgba(253,246,227,0.9); display: flex;
+      align-items: center; justify-content: center; flex-direction: column;
+      gap: 0.8rem; z-index: 900; backdrop-filter: blur(4px); transition: opacity 0.3s;
+    }
+    #loading.hidden { opacity: 0; pointer-events: none; }
+    .spinner {
+      width: 44px; height: 44px; border: 4px solid var(--sand-dark);
+      border-top-color: var(--amber); border-radius: 50%;
+      animation: spin 0.85s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    #loading p { font-size: 0.78rem; color: var(--text-mid); font-weight: 700; }
+
+    /* ── INFO PANEL ── */
+    #info-panel {
+      width: 310px; flex-shrink: 0; background: var(--white);
+      border-left: 2px solid var(--sand-dark);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    #panel-header {
+      padding: 0.9rem 1rem 0.8rem;
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-bottom: 2px solid var(--sand-dark); flex-shrink: 0;
+    }
+    #panel-civ-label {
+      font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700;
+      color: var(--brown); line-height: 1.3;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    #panel-civ-label .civ-emoji { font-size: 1.4rem; }
+    #panel-subtitle {
+      font-size: 0.63rem; color: var(--text-light); margin-top: 0.25rem;
+      font-weight: 600; display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;
+    }
+    .panel-grade-badge {
+      font-size: 0.58rem; font-weight: 800;
+      padding: 0.1rem 0.45rem; border-radius: 10px; letter-spacing: 0.04em;
+    }
+    .panel-grade-badge.g5 { background: #e0f2fe; color: #0284c7; border: 1px solid #bae6fd; }
+    .panel-grade-badge.g6 { background: #ede9fe; color: #7c3aed; border: 1px solid #ddd6fe; }
+    #panel-color-bar { height: 5px; width: 100%; border-radius: 2px; margin-top: 0.5rem; }
+    #panel-body {
+      flex: 1; overflow-y: auto; padding: 0.8rem 1rem;
+      scrollbar-width: thin; scrollbar-color: var(--sand-dark) transparent;
+    }
+    #panel-body::-webkit-scrollbar { width: 4px; }
+    #panel-body::-webkit-scrollbar-thumb { background: var(--sand-dark); border-radius: 2px; }
+    .panel-intro {
+      font-size: 0.73rem; color: var(--text); line-height: 1.6; margin-bottom: 0.8rem;
+      background: var(--sand); border-radius: var(--radius);
+      padding: 0.6rem 0.75rem; border-left: 3px solid var(--amber-lt);
+    }
+    .panel-section { margin-bottom: 0.7rem; }
+    .panel-section-title {
+      font-size: 0.62rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--amber); margin-bottom: 0.3rem;
+      display: flex; align-items: center; gap: 0.35rem;
+    }
+    .panel-section-title::after {
+      content: ''; flex: 1; height: 1px; background: var(--sand-dark);
+    }
+    .panel-section p { font-size: 0.7rem; color: var(--text-mid); line-height: 1.55; }
+
+    /* ── HAUDENOSAUNEE BUTTON ── */
+    #haudenosaunee-btn {
+      position: absolute; bottom: 18px; left: 18px; z-index: 800;
+      background: linear-gradient(135deg, #1e40af 0%, #3b82f6 100%);
+      color: white; border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 12px; padding: 0.55rem 0.9rem;
+      font-family: 'Nunito', sans-serif; font-size: 0.68rem;
+      font-weight: 800; cursor: pointer;
+      box-shadow: 0 4px 15px rgba(30,64,175,0.45); transition: all 0.2s ease;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    #haudenosaunee-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(30,64,175,0.55); }
+    #haudenosaunee-btn .btn-badge {
+      background: rgba(255,255,255,0.25); border-radius: 8px;
+      padding: 0.05rem 0.4rem; font-size: 0.58rem;
+    }
+
+    /* ── LEGEND ── */
+    #legend {
+      padding: 0.75rem 1rem; background: var(--sand);
+      border-top: 2px solid var(--sand-dark); flex-shrink: 0;
+    }
+    .legend-title {
+      font-size: 0.58rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--text-light); margin-bottom: 0.5rem;
+    }
+    .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 0.5rem; }
+    .legend-item {
+      display: flex; align-items: center; gap: 0.35rem;
+      font-size: 0.62rem; color: var(--text-mid); font-weight: 600;
+      cursor: default; padding: 0.15rem 0.3rem; border-radius: 5px;
+    }
+    .legend-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+      border: 1.5px solid rgba(0,0,0,0.12);
+    }
+
+    /* ── WELCOME STATE ── */
+    #welcome-state {
+      padding: 1.2rem 1rem; text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 0.6rem;
+    }
+    .welcome-icon { font-size: 3rem; }
+    .welcome-title { font-family: 'Cinzel', serif; font-size: 0.95rem; color: var(--brown); font-weight: 700; }
+    .welcome-text { font-size: 0.7rem; color: var(--text-light); line-height: 1.7; }
+
+    /* ── LEAFLET OVERRIDES ── */
+    .leaflet-popup-content-wrapper {
+      background: #fffbeb; color: var(--brown); border-radius: 10px;
+      border: 2px solid var(--amber-lt); box-shadow: 0 4px 20px var(--shadow);
+    }
+    .leaflet-popup-content { font-family: 'Nunito', sans-serif; font-size: 0.78rem; font-weight: 700; margin: 6px 12px; }
+    .leaflet-popup-tip { background: #fffbeb; }
+    .leaflet-popup-close-button { color: var(--amber) !important; }
+    .leaflet-control-zoom a { background: var(--white) !important; color: var(--brown) !important; border-color: var(--sand-dark) !important; }
+    .leaflet-control-zoom a:hover { background: var(--sand-mid) !important; }
+  </style>
+</head>
+<body>
+
+<div id="header">
+  <div id="header-left">
+    <span class="header-icon">🏛️</span>
+    <div>
+      <h1>Ancient Civilizations — Interactive Map</h1>
+      <p>Alberta Social Studies · Choose a period, then click a region to explore</p>
+    </div>
+  </div>
+  <div class="grade-badges">
+    <span class="grade-badge">✦ Grade 5</span>
+    <span class="grade-badge">✦ Grade 6</span>
+  </div>
+</div>
+
+<div id="timeline-bar">
+  <span class="tl-label">📅 Period:</span>
+</div>
+
+<div id="main">
+  <div id="map">
+    <div id="loading">
+      <div class="spinner"></div>
+      <p>Loading map data…</p>
+    </div>
+    <button id="haudenosaunee-btn" onclick="showHaudenosaunee()">
+      🦅 Haudenosaunee Confederacy
+      <span class="btn-badge">Grade 6</span>
+    </button>
+  </div>
+
+  <div id="info-panel">
+    <div id="panel-header">
+      <div id="panel-civ-label">
+        <span class="civ-emoji" id="panel-emoji">🗺️</span>
+        <span id="panel-name">Explore the Map</span>
+      </div>
+      <div id="panel-subtitle">
+        <span id="panel-region"></span>
+        <span id="panel-grade-badges"></span>
+      </div>
+      <div id="panel-color-bar"></div>
+    </div>
+    <div id="panel-body">
+      <div id="welcome-state">
+        <div class="welcome-icon">🌍</div>
+        <div class="welcome-title">Journey Through Time</div>
+        <div class="welcome-text">
+          Choose a time period above,<br>
+          then click any coloured region<br>
+          on the map to learn about<br>
+          that civilization!
+        </div>
+      </div>
+      <div id="panel-content" style="display:none"></div>
+    </div>
+    <div id="legend">
+      <div class="legend-title">⭐ Curriculum Civilizations</div>
+      <div class="legend-grid" id="legend-grid"></div>
+    </div>
+  </div>
+</div>
+
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  TEACHER: Replace GITHUB_BASE with your GitHub raw URL       ║
+  ║  after uploading the geojson/ folder to your repository.     ║
+  ║  Example:                                                    ║
+  ║  https://raw.githubusercontent.com/yourname/repo/main/geojson/
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const GITHUB_BASE = "https://raw.githubusercontent.com/YOUR_USERNAME/YOUR_REPO/main/geojson/";
+
+const TIME_PERIODS = [
+  { label:'3000 BCE', key:'bc3000',     emoji:'🏺', desc:'First cities emerge along rivers' },
+  { label:'1500 BCE', key:'bc1500',     emoji:'⚗️', desc:'Bronze Age empires' },
+  { label:'1000 BCE', key:'bc1000',     emoji:'⚔️', desc:'Iron Age — new kingdoms rise' },
+  { label:'500 BCE',  key:'bc500',      emoji:'🏛️', desc:'Classical civilizations flourish' },
+  { label:'323 BCE',  key:'bc323',      emoji:'🗡️', desc:"Alexander's world" },
+  { label:'200 BCE',  key:'bc200',      emoji:'🦅', desc:'Rome & Han China rise' },
+  { label:'100 CE',   key:'world_100',  emoji:'🏟️', desc:'Roman Empire at its peak' },
+  { label:'400 CE',   key:'world_400',  emoji:'⛪', desc:'Empires in transition' },
+  { label:'700 CE',   key:'world_700',  emoji:'☪️', desc:'The Arab Caliphate spreads' },
+  { label:'1000 CE',  key:'world_1000', emoji:'🕌', desc:'Medieval kingdoms' },
+  { label:'1300 CE',  key:'world_1300', emoji:'🐫', desc:'Mali Empire & Mongol China' },
+];
+
+const CIV_INFO = {
+  egypt: {
+    emoji:'🏺', label:'Ancient Egypt', grades:['5'],
+    overview:"One of the world's first great civilizations, built along the Nile River. Famous for their pyramids, pharaohs, and hieroglyphic writing, Egyptians thrived for over 3,000 years!",
+    sections:{
+      '🌍 Where They Lived':'Along the Nile River in northeastern Africa. The Nile flooded every year, leaving behind rich soil — Egyptians called this gift the "Black Land."',
+      '👑 Government':'Ruled by all-powerful pharaohs considered living gods. This is an example of divine right — the belief that rulers get their power from the gods.',
+      '💰 Economy & Trade':'Traded grain, papyrus, gold, and linen along the Nile and across the Mediterranean. The Royal Road connected them to the Persian Empire.',
+      '💡 Innovations':'Hieroglyphic writing, papyrus paper, the 365-day calendar, advanced medicine, and of course — the pyramids! They also pioneered mummification.',
+      '🏛️ Legacy':'Egyptian ideas spread to Greece and Rome. Their writing system influenced other alphabets. Museums worldwide display their incredible art and artifacts.',
+    }
+  },
+  mesopotamia: {
+    emoji:'🏗️', label:'Mesopotamia', grades:['5'],
+    overview:"Meaning 'land between the rivers,' Mesopotamia (modern-day Iraq) is where civilization itself began! The Sumerians invented writing, the wheel, and the first cities here.",
+    sections:{
+      '🌍 Where They Lived':'Between the Tigris and Euphrates rivers in southwest Asia. Farmers built irrigation canals — one of humanity\'s first great engineering feats.',
+      '👑 Government':'City-states like Ur and Babylon were ruled by kings claiming power from the gods. Hammurabi created one of the world\'s first written law codes.',
+      '💰 Economy & Trade':'Traded wool, barley, and crafts across a wide network. Clay tablets kept records — the world\'s first bookkeeping!',
+      '💡 Innovations':'Invented writing (cuneiform), the wheel, the plow, the 60-minute hour, and the 360-degree circle — ideas we still use today!',
+      '🏛️ Legacy':'The Epic of Gilgamesh is the world\'s oldest story. Their legal, mathematical, and agricultural ideas spread across the ancient world.',
+    }
+  },
+  greece: {
+    emoji:'🏛️', label:'Ancient Greece', grades:['5','6'],
+    overview:"Ancient Greece wasn't one country but hundreds of city-states. Athens gave the world democracy, philosophy, and the Olympics. One of the most influential civilizations in history!",
+    sections:{
+      '🌍 Where They Lived':'The mountainous Greek peninsula and surrounding Mediterranean islands. Geography made farming difficult but created excellent harbors for trade.',
+      '👑 Government':'Athens invented direct democracy around 508 BCE — all male citizens voted directly on laws. This connects directly to Grade 6! Sparta had a very different military government.',
+      '💰 Economy & Trade':'Greek merchants sailed the Mediterranean trading pottery, olive oil, and wine. Greek colonies spread from Spain to the Black Sea.',
+      '💡 Innovations':'The Olympics (776 BCE), philosophy (Socrates, Plato, Aristotle), mathematics (Pythagoras), medicine (Hippocrates), and the first democratic government.',
+      '🏛️ Legacy':'Democracy, philosophy, theatre, the Olympic Games, and Western science all trace roots to ancient Greece. Their ideas shaped Rome, and through Rome, the modern world.',
+    }
+  },
+  rome: {
+    emoji:'🦅', label:'Rome', grades:['5','6'],
+    overview:"Rome began as a small Italian city and grew into an empire controlling most of Europe, North Africa, and the Middle East. Their law and government ideas still shape Canada today!",
+    sections:{
+      '🌍 Where They Lived':'Starting in Italy, the Roman Empire stretched from Britain to Mesopotamia, including all of North Africa and the Mediterranean coast.',
+      '👑 Government':'The Roman Republic (509–27 BCE) had a Senate and elected representatives — an early example of representative democracy (key for Grade 6!). Later Emperors held absolute power.',
+      '💰 Economy & Trade':'85,000 km of roads connected a massive trading network. "All roads lead to Rome!" They traded grain, olive oil, wine, silk, and more.',
+      '💡 Innovations':'Concrete, aqueducts, the arch, sewage systems, the Julian calendar, and Roman law — the basis of laws in many countries including Canada.',
+      '🏛️ Legacy':'The Roman Senate inspired modern parliaments. Roman law influenced Canadian law. Latin became the root of French, Spanish, Italian, and Portuguese.',
+    }
+  },
+  persia: {
+    emoji:'🕌', label:'Persian Empire', grades:['5'],
+    overview:"The Persian (Achaemenid) Empire was one of the largest the world had ever seen! At its peak it stretched from Egypt to India, home to millions of people of different cultures.",
+    sections:{
+      '🌍 Where They Lived':'Centered in modern Iran, the empire stretched west to Egypt, east to India, and north to Central Asia and parts of Eastern Europe.',
+      '👑 Government':'Ruled by a Great King who governed through satraps — regional governors. This is an example of a large authoritarian empire managing diverse peoples.',
+      '💰 Economy & Trade':'The Royal Road stretched 2,700 km from Turkey to Iran. Messages traveled this road in just 7 days using relay riders — ancient postal service!',
+      '💡 Innovations':'Impressive road networks, a postal system, standardized weights and currency, and unusual religious tolerance — letting conquered peoples keep their religions.',
+      '🏛️ Legacy':'Persian tolerance of different cultures was unusual in the ancient world. The Royal Road concept influenced the later Silk Road connecting Europe to China.',
+    }
+  },
+  china: {
+    emoji:'🐉', label:'Ancient China', grades:['5'],
+    overview:"Chinese civilization developed along the Yellow River and grew into one of the world's most advanced civilizations. Paper, printing, gunpowder, and the compass all came from here!",
+    sections:{
+      '🌍 Where They Lived':'Eastern Asia along the Yellow River and Yangtze River. Natural barriers — Gobi Desert, Himalayas, ocean — helped China develop its unique culture.',
+      '👑 Government':'Emperors ruled with the Mandate of Heaven — the belief that heaven gave rulers the right to govern IF they ruled well. Poor rulers lost this mandate. An example of divine right!',
+      '💰 Economy & Trade':'China was the eastern anchor of the Silk Road — the famous trade route connecting China to Rome. China exported silk, porcelain, and tea.',
+      '💡 Innovations':'Paper (105 CE), printing press, gunpowder, compass, cast iron, silk production. The Great Wall was built to protect from northern invaders.',
+      '🏛️ Legacy':'Paper and printing spread literacy worldwide. The Silk Road connected East and West for centuries. Chinese philosophy (Confucius) influenced all of East Asia.',
+    }
+  },
+  india: {
+    emoji:'🕉️', label:'Ancient India', grades:['5'],
+    overview:"India's first civilization appeared along the Indus River 5,000 years ago. Later, the Maurya and Gupta Empires created golden ages of art and science. India gave us the number zero!",
+    sections:{
+      '🌍 Where They Lived':'The Indian subcontinent — from the Indus Valley (modern Pakistan) to the southern tip. The Himalayas protected the north while monsoons brought essential rains.',
+      '👑 Government':'The Maurya Empire (320–185 BCE) unified much of India. Emperor Ashoka converted to Buddhism and spread messages of peace across his empire.',
+      '💰 Economy & Trade':'India was a key hub on both the Silk Road and Indian Ocean trade routes. Indian spices, cotton, and gems were prized across the ancient world.',
+      '💡 Innovations':'The decimal number system and the concept of zero (which gave us modern math!), chess, advanced astronomy, and Ayurvedic medicine.',
+      '🏛️ Legacy':'Our number system (0-9) came from ancient India via Arab mathematicians. Buddhism spread from India across all of East and Southeast Asia.',
+    }
+  },
+  arab: {
+    emoji:'☪️', label:'Arab Civilizations', grades:['5'],
+    overview:"After the rise of Islam in the 7th century CE, Arab civilizations spread rapidly across three continents. The Islamic Golden Age made revolutionary advances in science, math, and medicine.",
+    sections:{
+      '🌍 Where They Lived':'Starting in the Arabian Peninsula, the Arab Caliphates expanded to cover the Middle East, North Africa, Spain, and parts of Central Asia.',
+      '👑 Government':'Ruled by Caliphs — religious and political leaders. Different dynasties (Umayyad, Abbasid) governed through appointed governors across a massive empire.',
+      '💰 Economy & Trade':'Arab merchants controlled key trade routes between Europe, Africa, and Asia. Baghdad became the world\'s largest city and greatest trading hub by 900 CE.',
+      '💡 Innovations':'Algebra (the word comes from Arabic!), algorithms, advances in medicine and hospitals, astronomical observatories, and preservation of ancient Greek texts.',
+      '🏛️ Legacy':'Arab scholars preserved Greek knowledge during Europe\'s Dark Ages. Arabic numerals (our numbers today!) reached Europe through Arab scholars.',
+    }
+  },
+  kush: {
+    emoji:'🦁', label:'Kingdom of Kush', grades:['5'],
+    overview:"The Kingdom of Kush was a powerful African civilization south of Egypt along the Nile in what is now Sudan. Kush was so powerful it actually conquered and ruled Egypt for a century!",
+    sections:{
+      '🌍 Where They Lived':'Along the Nile River in modern Sudan. The city of Meroë became their capital and a major center of iron production and trade.',
+      '👑 Government':'Ruled by kings and occasionally powerful queens called Kandakes. Queen Amanirenas famously fought off the Roman army around 24 BCE!',
+      '💰 Economy & Trade':'Kush grew rich trading gold, ivory, ebony, and more north to Egypt and the Mediterranean. Their location made them essential middlemen in African trade.',
+      '💡 Innovations':'Advanced iron smelting, distinctive steeper pyramids, and their own writing system (Meroitic script — not yet fully decoded!).',
+      '🏛️ Legacy':'Kush proved that powerful African civilizations existed independent of Egypt. The "Nubian pyramids" still stand today in Sudan.',
+    }
+  },
+  axum: {
+    emoji:'⛪', label:'Axum / Ethiopia', grades:['5'],
+    overview:"The Axumite Empire was one of the greatest African civilizations — a major trading power controlling the Red Sea. It was one of the first empires to officially adopt Christianity!",
+    sections:{
+      '🌍 Where They Lived':'Modern Ethiopia and Eritrea, controlling the Horn of Africa and key Red Sea ports — a crucial link between Mediterranean trade and the Indian Ocean.',
+      '👑 Government':'King Ezana converted the empire to Christianity around 330 CE, making Axum one of the world\'s first Christian states.',
+      '💰 Economy & Trade':'Axum dominated Red Sea trade, connecting Rome, Arabia, India, and East Africa. Their coins were accepted across three continents.',
+      '💡 Innovations':'Massive stone obelisks (stelae) carved from single stones — some still stand over 20 meters tall! They also developed the Ge\'ez script, still used in Ethiopia.',
+      '🏛️ Legacy':'The Ethiopian Orthodox Church traces directly to Axum. The Ge\'ez script is still used today. Ethiopia is one of the world\'s oldest continuous Christian nations.',
+    }
+  },
+  ghana: {
+    emoji:'🥁', label:'Ghana Empire', grades:['5'],
+    overview:"The Ghana Empire (not the same as modern Ghana!) was West Africa's first great empire, growing wealthy by controlling the gold-salt trade across the Sahara. Their horses had golden bridles!",
+    sections:{
+      '🌍 Where They Lived':'In modern-day Mauritania and Mali in West Africa, at the edge of the Sahara Desert — perfect for controlling trans-Saharan trade routes.',
+      '👑 Government':'Ruled by a king called the Ghana. The king controlled all gold nuggets in the empire — traders could only own gold dust. This kept gold rare and valuable.',
+      '💰 Economy & Trade':'The empire grew rich taxing trans-Saharan trade, especially gold from the south and salt from the north. Salt preserved food before refrigerators existed!',
+      '💡 Innovations':'Sophisticated trade networks and taxation systems, skilled goldsmithing and ironworking, and a professional army protecting trade routes.',
+      '🏛️ Legacy':'Ghana proved that sub-Saharan Africa had complex, wealthy civilizations long before European contact. It laid the groundwork for the Mali Empire.',
+    }
+  },
+  mali: {
+    emoji:'🌙', label:'Mali Empire', grades:['5'],
+    overview:"The Mali Empire was one of the wealthiest in the medieval world. Emperor Mansa Musa's 1324 pilgrimage with so much gold that he crashed the Egyptian economy amazed the entire world!",
+    sections:{
+      '🌍 Where They Lived':'A vast empire covering modern Mali, Senegal, Gambia, Guinea, and parts of other West African countries — larger than Western Europe at its peak.',
+      '👑 Government':'Ruled by powerful Mansas (emperors). Mansa Musa (1312–1337) was considered the wealthiest person in all of human history. He promoted education and built grand mosques.',
+      '💰 Economy & Trade':'Mali controlled the gold and salt trade. Timbuktu became a world center of Islamic scholarship and trade, with over 25,000 university students.',
+      '💡 Innovations':'Timbuktu\'s libraries contained hundreds of thousands of manuscripts. The Mali Empire preserved learning, sponsored art, and developed sophisticated architecture.',
+      '🏛️ Legacy':'Timbuktu proved Africa had great universities centuries before Europeans arrived. Millions of ancient manuscripts from Timbuktu are being preserved today.',
+    }
+  },
+  songhai: {
+    emoji:'🌊', label:'Songhai Empire', grades:['5'],
+    overview:"The Songhai Empire rose to become the largest empire in African history. At its peak it stretched 3,500 km across West Africa!",
+    sections:{
+      '🌍 Where They Lived':'Along the Niger River in West Africa, covering modern Mali, Niger, and Nigeria. Their capital Gao was a thriving city of over 75,000 people.',
+      '👑 Government':'Askia Muhammad (1493–1528) standardized weights and measures, created a professional civil service, and made Timbuktu a world center of Islamic learning.',
+      '💰 Economy & Trade':'Controlled the gold-salt trade while also controlling the Niger River — a highway connecting West Africa. They had a navy patrolling the river.',
+      '💡 Innovations':'Professional civil service (like modern government employees), standardized measurements and trade practices, and sophisticated river navigation.',
+      '🏛️ Legacy':'The Songhai Empire showed the scale of organization possible in pre-colonial Africa. The trans-Saharan trade routes they controlled connected Africa to the wider world.',
+    }
+  },
+  byzantine: {
+    emoji:'✝️', label:'Byzantine Empire', grades:['5'],
+    overview:"The Byzantine Empire was the eastern half of the Roman Empire — and it survived 1,000 years after Rome fell! Constantinople (modern Istanbul) was the most magnificent city in the medieval world.",
+    sections:{
+      '🌍 Where They Lived':'Centered on Constantinople (Istanbul, Turkey), the empire controlled Greece, Turkey, and parts of the Middle East.',
+      '👑 Government':'An absolute monarchy where the Emperor was also head of the Orthodox Church. Divine authority — another example of divine right in history.',
+      '💰 Economy & Trade':'Constantinople sat at the crossroads of Europe and Asia, controlling trade between the Black Sea and Mediterranean. Byzantine silk and luxury goods were prized worldwide.',
+      '💡 Innovations':'Greek Fire (a terrifying ancient weapon), Justinian\'s Code (Roman law preserved), magnificent architecture (Hagia Sophia), and preservation of ancient knowledge.',
+      '🏛️ Legacy':'Byzantine law codes influenced European legal systems. They preserved ancient Greek and Roman texts that shaped the Renaissance.',
+    }
+  },
+  carthage: {
+    emoji:'⛵', label:'Carthaginian Empire', grades:['5'],
+    overview:"Carthage controlled Western Mediterranean trade. General Hannibal famously crossed the Alps with war elephants to attack Rome — one of history's most daring military maneuvers!",
+    sections:{
+      '🌍 Where They Lived':'Based in modern Tunisia, Carthage controlled trading posts across North Africa, Spain, Sardinia, and Sicily — dominating western Mediterranean sea trade.',
+      '👑 Government':'A merchant republic — unusual for the ancient world! Governed by elected officials called suffetes and a council of wealthy merchants. A type of representative government.',
+      '💰 Economy & Trade':'Grew incredibly wealthy controlling Mediterranean sea trade. They traded purple dye, glass, silver, and goods from across their empire.',
+      '💡 Innovations':'Advanced shipbuilding (the fastest warships of the era), agricultural techniques, and a sophisticated merchant republic government.',
+      '🏛️ Legacy':'Rome eventually destroyed Carthage in 146 BCE. Carthaginian culture merged into the Roman world, influencing North African history for centuries.',
+    }
+  },
+};
+
+const ALL_CIVS = [
+  {id:'egypt',       label:'Ancient Egypt',       color:'#f59e0b'},
+  {id:'mesopotamia', label:'Mesopotamia',          color:'#f97316'},
+  {id:'greece',      label:'Ancient Greece',       color:'#3b82f6'},
+  {id:'rome',        label:'Rome',                 color:'#dc2626'},
+  {id:'persia',      label:'Persian Empire',       color:'#8b5cf6'},
+  {id:'china',       label:'Ancient China',        color:'#ef4444'},
+  {id:'india',       label:'Ancient India',        color:'#10b981'},
+  {id:'kush',        label:'Kingdom of Kush',      color:'#92400e'},
+  {id:'axum',        label:'Axum/Ethiopia',        color:'#b45309'},
+  {id:'ghana',       label:'Ghana Empire',         color:'#d97706'},
+  {id:'mali',        label:'Mali Empire',          color:'#ca8a04'},
+  {id:'songhai',     label:'Songhai Empire',       color:'#a16207'},
+  {id:'arab',        label:'Arab Civilizations',   color:'#0d9488'},
+  {id:'byzantine',   label:'Byzantine Empire',     color:'#7c3aed'},
+  {id:'carthage',    label:'Carthaginian Empire',  color:'#065f46'},
+];
+
+let map, geojsonLayer;
+const cache = {};
+let currentPeriod = null;
+
+window.addEventListener('load', function() {
+  map = L.map('map', {zoomControl:true, minZoom:1}).setView([20,20], 2);
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+    attribution:'&copy; OpenStreetMap &copy; CARTO',
+    subdomains:'abcd', maxZoom:19
+  }).addTo(map);
+
+  // Build timeline buttons
+  const bar = document.getElementById('timeline-bar');
+  TIME_PERIODS.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'tl-btn';
+    btn.textContent = p.label;
+    btn.title = p.emoji + ' ' + p.desc;
+    btn.dataset.key = p.key;
+    btn.onclick = () => loadPeriod(p.key, btn);
+    bar.appendChild(btn);
+    if (i < TIME_PERIODS.length - 1) {
+      const d = document.createElement('div');
+      d.className = 'tl-divider';
+      bar.appendChild(d);
+    }
+  });
+
+  // Build legend
+  const grid = document.getElementById('legend-grid');
+  ALL_CIVS.forEach(c => {
+    const item = document.createElement('div');
+    item.className = 'legend-item';
+    item.innerHTML = `<div class="legend-dot" style="background:${c.color}"></div><span>${c.label}</span>`;
+    grid.appendChild(item);
+  });
+
+  // Load starting period
+  const firstBtn = document.querySelector('.tl-btn');
+  if (firstBtn) loadPeriod('bc500', document.querySelectorAll('.tl-btn')[3]);
+});
+
+async function loadPeriod(key, btn) {
+  if (currentPeriod === key) return;
+  currentPeriod = key;
+  document.querySelectorAll('.tl-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (geojsonLayer) { map.removeLayer(geojsonLayer); geojsonLayer = null; }
+  if (cache[key]) { renderGeoJSON(cache[key]); return; }
+  document.getElementById('loading').classList.remove('hidden');
+  try {
+    const resp = await fetch(GITHUB_BASE + key + '.geojson');
+    if (!resp.ok) throw new Error('Could not load file (HTTP ' + resp.status + ')');
+    const data = await resp.json();
+    cache[key] = data;
+    renderGeoJSON(data);
+  } catch(e) {
+    document.getElementById('loading').classList.add('hidden');
+    showError(e.message);
+  }
+}
+
+function renderGeoJSON(data) {
+  geojsonLayer = L.geoJson(data, {
+    style: f => {
+      const color = f.properties.COLOR || '#94a3b8';
+      return {fillColor:color, fillOpacity:0.5, color:color, weight:2.5, opacity:0.9};
+    },
+    onEachFeature: (f, layer) => {
+      const p = f.properties;
+      layer.bindPopup('<strong>' + p.NAME + '</strong>');
+      layer.on({
+        mouseover: e => { e.target.setStyle({fillOpacity:0.72, weight:3.5}); e.target.openPopup(); },
+        mouseout:  e => { geojsonLayer.resetStyle(e.target); e.target.closePopup(); },
+        click:     () => showCivPanel(p)
+      });
+    }
+  }).addTo(map);
+  document.getElementById('loading').classList.add('hidden');
+}
+
+function showCivPanel(props) {
+  const id = props.ID;
+  const info = CIV_INFO[id];
+  const color = props.COLOR || '#94a3b8';
+  document.getElementById('panel-color-bar').style.background = color;
+  document.getElementById('welcome-state').style.display = 'none';
+  document.getElementById('panel-content').style.display = 'block';
+  if (info) {
+    document.getElementById('panel-emoji').textContent = info.emoji;
+    document.getElementById('panel-name').textContent = info.label;
+    document.getElementById('panel-region').textContent = '📍 ' + props.REGION;
+    document.getElementById('panel-grade-badges').innerHTML =
+      (props.GRADES||[]).map(g => `<span class="panel-grade-badge g${g}">Grade ${g}</span>`).join('');
+    let html = `<div class="panel-intro">${info.overview}</div>`;
+    for (const [t, txt] of Object.entries(info.sections))
+      html += `<div class="panel-section"><div class="panel-section-title">${t}</div><p>${txt}</p></div>`;
+    html += `<div class="panel-section"><div class="panel-section-title">📚 Alberta Curriculum</div>
+      <p>This civilization is studied in Grade ${(props.GRADES||[]).join(' & ')} Alberta Social Studies. Look for connections to trade routes, government types, and how geography shaped this society!</p></div>`;
+    document.getElementById('panel-content').innerHTML = html;
+  } else {
+    document.getElementById('panel-emoji').textContent = '🌍';
+    document.getElementById('panel-name').textContent = props.NAME;
+    document.getElementById('panel-region').textContent = '📍 ' + (props.REGION || 'World');
+    document.getElementById('panel-grade-badges').innerHTML = '';
+    document.getElementById('panel-content').innerHTML =
+      `<div class="panel-intro">This region was part of the ancient world in ${props.PERIOD}. Explore the coloured civilizations to learn about Alberta curriculum content!</div>`;
+  }
+}
+
+function showHaudenosaunee() {
+  document.getElementById('panel-color-bar').style.background = '#1d4ed8';
+  document.getElementById('welcome-state').style.display = 'none';
+  document.getElementById('panel-content').style.display = 'block';
+  document.getElementById('panel-emoji').textContent = '🦅';
+  document.getElementById('panel-name').textContent = 'Haudenosaunee Confederacy';
+  document.getElementById('panel-region').textContent = '📍 Eastern North America';
+  document.getElementById('panel-grade-badges').innerHTML = '<span class="panel-grade-badge g6">Grade 6</span>';
+  document.getElementById('panel-content').innerHTML = `
+    <div class="panel-intro">The Haudenosaunee (Iroquois) Confederacy was a sophisticated democratic government formed by six Indigenous nations in what is now Ontario, Quebec, and New York — possibly the world's oldest living democracy!</div>
+    <div class="panel-section"><div class="panel-section-title">🌍 Where They Lived</div>
+    <p>The Haudenosaunee homeland stretched across modern New York State, Ontario, and Quebec. The six nations — Mohawk, Oneida, Onondaga, Cayuga, Seneca, and Tuscarora — each occupied different territories.</p></div>
+    <div class="panel-section"><div class="panel-section-title">🏛️ The Great Law of Peace</div>
+    <p>The Haudenosaunee were united by the Great Law of Peace (Gayanashagowa) — a sophisticated constitution that outlined rights, responsibilities, and democratic processes that impressed European visitors.</p></div>
+    <div class="panel-section"><div class="panel-section-title">👑 Grand Council</div>
+    <p>The Grand Council brought representatives (sachems) from all six nations to make decisions by consensus. Clan Mothers had the power to choose and remove sachems — giving women real political power.</p></div>
+    <div class="panel-section"><div class="panel-section-title">🦅 Influence on Democracy</div>
+    <p>Some historians argue that the Haudenosaunee Confederacy influenced the United States Constitution and the concept of federalism — dividing power between local and central governments.</p></div>
+    <div class="panel-section"><div class="panel-section-title">📚 Alberta Curriculum (Grade 6)</div>
+    <p>The Haudenosaunee Confederacy is a key example in Grade 6 Social Studies of an Indigenous democratic government. Compare it to Athenian democracy, the Roman Republic, and the Magna Carta!</p></div>`;
+}
+
+function showError(msg) {
+  document.getElementById('welcome-state').style.display = 'none';
+  document.getElementById('panel-content').style.display = 'block';
+  document.getElementById('panel-emoji').textContent = '⚠️';
+  document.getElementById('panel-name').textContent = 'Map data not loaded';
+  document.getElementById('panel-region').textContent = '';
+  document.getElementById('panel-grade-badges').innerHTML = '';
+  document.getElementById('panel-content').innerHTML =
+    `<div class="panel-intro" style="border-left-color:#dc2626;background:#fff1f2;">
+    <strong>Map data couldn't load.</strong><br><br>
+    Update the <code>GITHUB_BASE</code> URL at the top of this file with your GitHub raw URL, then make sure your GeoJSON files are uploaded.<br><br>
+    <small style="color:#6b4c1e">Error: ${msg}</small></div>`;
+}
+</script>
+</body>
+</html>
